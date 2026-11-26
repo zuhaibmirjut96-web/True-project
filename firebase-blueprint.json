@@ -1,0 +1,28 @@
+{
+  "$schema": "https://firebase.google.com/schemas/firestore/blueprint.json",
+  "entities": {
+    "users": {
+      "path": "/users/{userId}",
+      "fields": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "simulations": {
+      "path": "/users/{userId}/simulations/{simulationId}",
+      "fields": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "scenarioDescription": { "type": "string" },
+        "impendingDecision": { "type": "string" },
+        "locationType": { "type": "string" },
+        "threatTier": { "type": "string" },
+        "interceptApplied": { "type": "boolean" },
+        "telemetry": { "type": "map" },
+        "report": { "type": "map" }
+      }
+    }
+  }
+}

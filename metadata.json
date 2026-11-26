@@ -1,0 +1,12 @@
+{
+  "name": "Remix Omni-Sense Predictive Engine",
+  "description": "Ultra-Futuristic Quantum Predictive HUD Engine with real-time 5-to-60-minute time-stream forecasting, 3D hologram neural orb, cross-device support (Watch/Phone/Desktop), voice AI co-pilot, and enterprise backend synchronization.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #020617;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+}
+
+/* iOS Safe Area Inset Helpers */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+.min-h-screen-safe {
+  min-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
+
+/* Deep Space Holographic Cyber-HUD Accents */
+.cyber-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(157, 0, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.holo-scanline {
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-scanline::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 243, 255, 0.06) 50%);
+  background-size: 100% 4px;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.scanline-sweep {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.8), rgba(157, 0, 255, 0.8), transparent);
+  animation: sweep 4s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes sweep {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.neon-cyan-glow {
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.25), inset 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+.neon-violet-glow {
+  box-shadow: 0 0 15px rgba(157, 0, 255, 0.3), inset 0 0 10px rgba(157, 0, 255, 0.15);
+}
+
+.neon-amber-glow {
+  box-shadow: 0 0 15px rgba(255, 170, 0, 0.3), inset 0 0 10px rgba(255, 170, 0, 0.15);
+}
+
+.neon-danger-glow {
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.4), inset 0 0 12px rgba(244, 63, 94, 0.2);
+}
+
+/* Custom cyber scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 243, 255, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+  border-color: rgba(0, 243, 255, 0.5);
+}
+
+/* Tactical Print Media Styling for PDF Dossier Export */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-tactical-report,
+  #printable-tactical-report * {
+    visibility: visible;
+  }
+  #printable-tactical-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  #printable-tactical-report .bg-slate-950,
+  #printable-tactical-report .bg-slate-900,
+  #printable-tactical-report .bg-slate-900\/80,
+  #printable-tactical-report .bg-slate-950\/70,
+  #printable-tactical-report .bg-red-950\/20 {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  #printable-tactical-report .text-slate-100,
+  #printable-tactical-report .text-slate-200,
+  #printable-tactical-report .text-slate-300,
+  #printable-tactical-report .text-slate-400 {
+    color: #1e293b !important;
+  }
+  #printable-tactical-report .text-cyan-400,
+  #printable-tactical-report .text-cyan-300 {
+    color: #0284c7 !important;
+  }
+  #printable-tactical-report .text-rose-400,
+  #printable-tactical-report .text-red-400 {
+    color: #dc2626 !important;
+  }
+  #printable-tactical-report .text-amber-300,
+  #printable-tactical-report .text-amber-400 {
+    color: #d97706 !important;
+  }
+  #printable-tactical-report .text-emerald-400,
+  #printable-tactical-report .text-emerald-300 {
+    color: #16a34a !important;
+  }
+}
