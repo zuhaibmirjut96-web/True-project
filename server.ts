@@ -447,9 +447,9 @@ Your role: Provide concise, high-clarity tactical guidance. Dissect situational 
 const server = http.createServer(app);
 
 // 6. Live API Voice Conversations WebSocket Server (gemini-3.8-live)
-const wss = new WebSocketServer({ server, path: '/api/live-voice' });
+const wss = process.env.VERCEL ? null : new WebSocketServer({ server, path: '/api/live-voice' });
 
-wss.on('connection', async (clientWs: WebSocket) => {
+if (wss) wss.on('connection', async (clientWs: WebSocket) => {
   console.log('Client connected to Omni-Sense Live Voice stream');
   let liveSession: any = null;
 
@@ -533,4 +533,8 @@ async function start() {
   });
 }
 
-start();
+if (!process.env.VERCEL) {
+  start();
+}
+
+export default app;
