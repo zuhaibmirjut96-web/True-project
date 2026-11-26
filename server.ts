@@ -4,10 +4,11 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { GoogleGenAI, Type, Modality } from '@google/genai';
 import { WebSocketServer, WebSocket } from 'ws';
-import { createServer as createViteServer } from 'vite';
 import { generateLocalPrediction, calculateInputVariability } from './src/utils/predictiveEngine';
 
 dotenv.config();
+
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.VERCEL_ENV || process.env.AWS_LAMBDA_FUNCTION_NAME);
 
 const app = express();
 const PORT = 3000;
@@ -447,7 +448,7 @@ Your role: Provide concise, high-clarity tactical guidance. Dissect situational 
 const server = http.createServer(app);
 
 // 6. Live API Voice Conversations WebSocket Server (gemini-3.8-live)
-const wss = process.env.VERCEL ? null : new WebSocketServer({ server, path: '/api/live-voice' });
+const wss = IS_SERVERLESS ? null : new WebSocketServer({ server, path: '/api/live-voice' });
 
 if (wss) wss.on('connection', async (clientWs: WebSocket) => {
   console.log('Client connected to Omni-Sense Live Voice stream');
@@ -515,6 +516,7 @@ if (wss) wss.on('connection', async (clientWs: WebSocket) => {
 
 async function start() {
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -533,7 +535,7 @@ async function start() {
   });
 }
 
-if (!process.env.VERCEL) {
+if (!IS_SERVERLESS) {
   start();
 }
 
