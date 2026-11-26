@@ -1,4 +1,4 @@
-import { OmniSenseReport, TelemetryState } from '../types';
+import type { OmniSenseReport, TelemetryState } from '../types.ts';
 
 export function calculateInputVariability(telemetry: TelemetryState): {
   inputVariabilityPct: number;

@@ -4,7 +4,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { GoogleGenAI, Type, Modality } from '@google/genai';
 import { WebSocketServer, WebSocket } from 'ws';
-import { generateLocalPrediction, calculateInputVariability } from './src/utils/predictiveEngine';
+import { generateLocalPrediction, calculateInputVariability } from './src/utils/predictiveEngine.ts';
 
 dotenv.config();
 
