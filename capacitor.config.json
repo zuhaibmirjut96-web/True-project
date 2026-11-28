@@ -2,6 +2,10 @@
   "appId": "com.omnisense.ultra",
   "appName": "Omni-Sense Ultra",
   "webDir": "dist",
+  "server": {
+    "url": "https://true-project-liard.vercel.app",
+    "cleartext": false
+  },
   "bundledWebRuntime": false,
   "ios": {
     "contentInset": "always",
